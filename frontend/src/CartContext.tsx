@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 export interface CartItem {
@@ -19,10 +19,35 @@ interface CartContextValue {
   totalUnits: number
 }
 
+const STORAGE_KEY = 'take-ownership-cart'
+
+function loadCart(): CartItem[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return []
+    return JSON.parse(raw) as CartItem[]
+  } catch {
+    return []
+  }
+}
+
+function saveCart(items: CartItem[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+  } catch {
+    // storage full or unavailable — ignore
+  }
+}
+
 const CartContext = createContext<CartContextValue | null>(null)
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([])
+  const [items, setItems] = useState<CartItem[]>(loadCart)
+
+  // Persist every change
+  useEffect(() => {
+    saveCart(items)
+  }, [items])
 
   function addItem(item: Omit<CartItem, 'quantity'>, qty: number) {
     setItems((prev) => {
