@@ -74,7 +74,7 @@ export function AdminProducts() {
   const needsBattery = BATTERY_REQUIRED.includes(form.category)
 
   return (
-    <main className="page-admin">
+    <main className="page-admin page-wrap">
       <div className="admin-header">
         <h1>Products</h1>
         <button className="btn-primary" onClick={openNew} data-testid="add-product-btn">
@@ -139,38 +139,42 @@ export function AdminProducts() {
         </div>
       )}
 
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Grade</th>
-            <th>Battery</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map((p) => (
-            <tr key={p.id} data-testid="product-row">
-              <td style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem' }}>{p.id}</td>
-              <td>{p.name}</td>
-              <td>{p.category}</td>
-              <td><GradeBadge grade={p.grade} /></td>
-              <td>{p.battery !== null ? `${p.battery}%` : '—'}</td>
-              <td>{formatMoney(p.price)}</td>
-              <td>{p.stock}</td>
-              <td>
-                <button className="btn-secondary-sm" onClick={() => openEdit(p)} data-testid="edit-product-btn">
-                  Edit
-                </button>
-              </td>
+      <div className="admin-table-wrap">
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Grade</th>
+              <th>Battery</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th></th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr key={p.id} data-testid="product-row">
+                <td><span className="id-mono">{p.id}</span></td>
+                <td style={{ fontWeight: 500 }}>{p.name}</td>
+                <td style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{p.category}</td>
+                <td><GradeBadge grade={p.grade} /></td>
+                <td style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.88rem' }}>
+                  {p.battery !== null ? `${p.battery}%` : '—'}
+                </td>
+                <td style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.88rem' }}>{formatMoney(p.price)}</td>
+                <td style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.88rem' }}>{p.stock}</td>
+                <td>
+                  <button className="btn-secondary-sm" onClick={() => openEdit(p)} data-testid="edit-product-btn">
+                    Edit
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </main>
   )
 }
