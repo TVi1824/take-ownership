@@ -1,0 +1,279 @@
+/* ========================================
+   Take Ownership – Brand CSS
+   Brand: docs/BRAND.md
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: #F0F4F5;
+  color: #073B4C;
+  line-height: 1.5;
+}
+
+a { color: #118AB2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Layout ---- */
+.page-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ---- Header ---- */
+.site-header {
+  background: #073B4C;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-link {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #06D6A0;
+  letter-spacing: 0.02em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-nav a {
+  color: #CDD8DB;
+  font-weight: 500;
+}
+
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cart-badge {
+  background: #EF476F;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* ---- Buttons ---- */
+.btn-primary {
+  background: #06D6A0;
+  color: #073B4C;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: 0.85; text-decoration: none; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background: #e0e0e0;
+  color: #073B4C;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-secondary-sm {
+  background: #e0e0e0;
+  color: #073B4C;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-danger-sm {
+  background: #EF476F;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #118AB2;
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* ---- Filters ---- */
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.search-input, .filters select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #c0ccd0;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #073B4C;
+  background: #fff;
+}
+
+.search-input { flex: 1; min-width: 200px; }
+
+/* ---- Product Grid ---- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #073B4C;
+  transition: box-shadow 0.2s;
+  text-decoration: none;
+}
+.product-card:hover { box-shadow: 0 4px 16px rgba(7,59,76,0.12); text-decoration: none; }
+
+.product-image-wrap { width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #e8eef0; }
+.product-image { width: 100%; height: 100%; object-fit: cover; }
+.product-image-placeholder { width: 100%; height: 100%; background: #dde5e8; }
+.product-image-placeholder.large { height: 320px; border-radius: 8px; }
+
+.product-card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.product-name { font-size: 0.95rem; font-weight: 600; }
+.product-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.battery-num { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #073B4C; }
+.product-price { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700; color: #073B4C; margin-top: auto; }
+.sold-out-label { color: #EF476F; font-weight: 600; font-size: 0.85rem; }
+
+/* ---- Product Detail ---- */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .product-detail { grid-template-columns: 1fr; }
+}
+
+.product-detail-image img { width: 100%; border-radius: 10px; }
+.product-detail-info { display: flex; flex-direction: column; gap: 12px; }
+.product-detail-info h1 { font-size: 1.5rem; }
+.grade-meaning { font-size: 0.9rem; color: #666; }
+.product-price-large { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 700; }
+.stock-info { font-size: 0.9rem; }
+.product-description { color: #444; }
+.add-to-cart { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.add-to-cart input[type="number"] { padding: 6px 8px; border-radius: 6px; border: 1px solid #c0ccd0; }
+
+/* ---- Cart ---- */
+.page-cart h1, .page-checkout h1 { margin-bottom: 20px; }
+
+.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.cart-table th, .cart-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e0e8ea; }
+.cart-table th { font-weight: 600; font-size: 0.9rem; color: #666; }
+
+.cart-summary { background: #fff; border-radius: 10px; padding: 16px; max-width: 320px; margin-left: auto; display: flex; flex-direction: column; gap: 8px; }
+.cart-summary p { display: flex; justify-content: space-between; }
+
+/* ---- Checkout ---- */
+.checkout-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
+@media (max-width: 800px) { .checkout-layout { grid-template-columns: 1fr; } }
+
+.checkout-form, .product-form { display: flex; flex-direction: column; gap: 14px; }
+
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+.form-field label { font-weight: 600; font-size: 0.9rem; }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #c0ccd0;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.95rem;
+}
+.field-error { color: #EF476F; font-size: 0.85rem; }
+.api-error { color: #EF476F; font-size: 0.9rem; }
+
+.order-summary { background: #fff; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.summary-line { display: flex; justify-content: space-between; font-size: 0.95rem; }
+.total-line { font-size: 1.05rem; }
+
+/* ---- Confirmation ---- */
+.confirmation-box { background: #fff; border-radius: 10px; padding: 32px; max-width: 480px; display: flex; flex-direction: column; gap: 12px; }
+.confirmation-box h1 { color: #06D6A0; }
+
+/* ---- Admin ---- */
+.admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.admin-header h1 { font-size: 1.4rem; }
+
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+.admin-table th, .admin-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e8eef0; }
+.admin-table th { background: #f5f8f9; font-weight: 600; font-size: 0.85rem; color: #555; }
+.admin-table tr:last-child td { border-bottom: none; }
+
+.status-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.status-new { background: #118AB2; color: #fff; }
+.status-shipping { background: #FFC145; color: #073B4C; }
+.status-completed { background: #06D6A0; color: #073B4C; }
+.status-cancelled { background: #EF476F; color: #fff; }
+
+/* ---- Modal ---- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(7,59,76,0.4); display: flex; align-items: center; justify-content: center; z-index: 200; }
+.modal-box { background: #fff; border-radius: 10px; padding: 28px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; }
+.modal-box h2 { margin-bottom: 16px; }
+.form-actions { display: flex; gap: 12px; margin-top: 4px; }
+
+/* ---- Admin nav links ---- */
+.page-admin { }
+.admin-link { color: #CDD8DB; }
+
+/* ---- Money ---- */
+.money { font-family: 'JetBrains Mono', monospace; }

@@ -1,0 +1,107 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { fetchProducts, type Product } from '../api'
+import { BatteryBar } from '../components/BatteryBar'
+import { GradeBadge } from '../components/GradeBadge'
+import { formatMoney } from '../components/Money'
+
+const CATEGORIES = [
+  { slug: '', name: 'All categories' },
+  { slug: 'laptop', name: 'Laptop' },
+  { slug: 'dien-thoai', name: 'Phone' },
+  { slug: 'may-tinh-bang', name: 'Tablet' },
+  { slug: 'phu-kien', name: 'Accessory' },
+]
+
+const GRADES = [
+  { code: '', name: 'All grades' },
+  { code: 'A', name: 'A – Like new' },
+  { code: 'B', name: 'B – Light wear' },
+  { code: 'C', name: 'C – Visible wear' },
+  { code: 'Parts', name: 'Parts – For parts' },
+]
+
+export function Home() {
+  const [products, setProducts] = useState<Product[]>([])
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('')
+  const [grade, setGrade] = useState('')
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    setLoading(true)
+    fetchProducts({ search: search || undefined, category: category || undefined, grade: grade || undefined })
+      .then(setProducts)
+      .finally(() => setLoading(false))
+  }, [search, category, grade])
+
+  return (
+    <main className="page-home">
+      <section className="filters">
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Search by name…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          data-testid="search-input"
+        />
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          data-testid="filter-category"
+        >
+          {CATEGORIES.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+        <select
+          value={grade}
+          onChange={(e) => setGrade(e.target.value)}
+          data-testid="filter-grade"
+        >
+          {GRADES.map((g) => (
+            <option key={g.code} value={g.code}>
+              {g.name}
+            </option>
+          ))}
+        </select>
+      </section>
+
+      {loading ? (
+        <p>Loading…</p>
+      ) : (
+        <div className="product-grid" data-testid="product-grid">
+          {products.map((p) => (
+            <Link to={`/products/${p.id}`} key={p.id} className="product-card" data-testid="product-card">
+              <div className="product-image-wrap">
+                {p.image ? (
+                  <img src={`/${p.image}`} alt={p.name} className="product-image" />
+                ) : (
+                  <div className="product-image-placeholder" />
+                )}
+              </div>
+              <div className="product-card-body">
+                <h2 className="product-name">{p.name}</h2>
+                <div className="product-meta">
+                  <GradeBadge grade={p.grade} />
+                  {p.battery !== null && (
+                    <span className="battery-num" data-testid={`battery-${p.id}`}>
+                      🔋 {p.battery}%
+                    </span>
+                  )}
+                </div>
+                {p.battery !== null && <BatteryBar value={p.battery} />}
+                <p className="product-price">{formatMoney(p.price)}</p>
+                {p.stock === 0 && <p className="sold-out-label">Sold out</p>}
+              </div>
+            </Link>
+          ))}
+          {products.length === 0 && <p>No products found.</p>}
+        </div>
+      )}
+    </main>
+  )
+}
