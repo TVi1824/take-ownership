@@ -21,11 +21,26 @@ const GRADES = [
   { code: 'Parts', name: 'Parts – For parts' },
 ]
 
+type SortKey = '' | 'price-asc' | 'price-desc' | 'battery-asc' | 'battery-desc'
+
+function sortProducts(list: Product[], key: SortKey): Product[] {
+  if (!key) return list
+  return [...list].sort((a, b) => {
+    if (key === 'price-asc') return a.price - b.price
+    if (key === 'price-desc') return b.price - a.price
+    // Null battery sorts last
+    if (key === 'battery-asc') return (a.battery ?? -1) - (b.battery ?? -1)
+    if (key === 'battery-desc') return (b.battery ?? -1) - (a.battery ?? -1)
+    return 0
+  })
+}
+
 export function Home() {
   const [products, setProducts] = useState<Product[]>([])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
   const [grade, setGrade] = useState('')
+  const [sort, setSort] = useState<SortKey>('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -34,6 +49,8 @@ export function Home() {
       .then(setProducts)
       .finally(() => setLoading(false))
   }, [search, category, grade])
+
+  const displayed = sortProducts(products, sort)
 
   return (
     <main className="page-home">
@@ -68,13 +85,24 @@ export function Home() {
             </option>
           ))}
         </select>
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as SortKey)}
+          data-testid="sort-select"
+        >
+          <option value="">Default order</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="battery-desc">Battery: best first</option>
+          <option value="battery-asc">Battery: lowest first</option>
+        </select>
       </section>
 
       {loading ? (
         <p>Loading…</p>
       ) : (
         <div className="product-grid" data-testid="product-grid">
-          {products.map((p) => (
+          {displayed.map((p) => (
             <Link to={`/products/${p.id}`} key={p.id} className="product-card" data-testid="product-card">
               <div className="product-image-wrap">
                 {p.image ? (
